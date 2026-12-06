@@ -4,7 +4,21 @@
 
 Библиотека и CLI на Go для чтения файлов `.StormReplay`. Проект разбирает MPQ-архив и внутренние бинарные протоколы Blizzard без привязки к одной сборке игры.
 
-Описания форматов вынесены в отдельный репозиторий: [hotsbuff/stormprotocol](https://github.com/hotsbuff/stormprotocol). В этом проекте они находятся в каталоге `schemas/` и используются при генерации кода и встраивании YAML-схем.
+Исходные описания форматов из [hotsbuff/stormprotocol](https://github.com/hotsbuff/stormprotocol) доступны в подмодуле `schemas/`. Копия встраиваемых YAML-схем поставляется вместе с Go-модулем.
+
+## Установка
+
+Добавить библиотеку в Go-проект:
+
+```bash
+go get github.com/hotsbuff/stormparser-go@latest
+```
+
+Установить CLI:
+
+```bash
+go install github.com/hotsbuff/stormparser-go/cmd/hotsreplay@latest
+```
 
 ## Возможности
 
@@ -22,7 +36,7 @@
 
 Внутренние потоки HotS не используют protobuf: игровые события и сообщения записаны в bit-packed формате, а события трекера — в versioned binary.
 
-## Клонирование
+## Клонирование для разработки
 
 Репозиторий схем подключён как Git submodule. Клонируйте проект вместе с submodules:
 
@@ -41,9 +55,10 @@ git submodule update --init --recursive
 
 ```bash
 git submodule update --remote schemas
+make sync-schemas
 ```
 
-После обновления зафиксируйте изменённую ссылку на submodule коммитом в основном репозитории.
+Зафиксируйте обновлённую ссылку на подмодуль и встроенные YAML-схемы в одном коммите.
 
 ## Требования
 
@@ -52,7 +67,8 @@ git submodule update --remote schemas
 Дополнительные инструменты нужны только для повторной генерации:
 
 - [Kaitai Struct Compiler](https://kaitai.io/) — компиляция `.ksy` в Go;
-- Python 3 — преобразование официальных `protocol<build>.py` в YAML.
+- Python 3 — преобразование официальных `protocol<build>.py` в YAML;
+- `rsync` — обновление встроенных YAML-схем.
 
 Python не требуется во время выполнения готовой программы.
 
@@ -171,7 +187,7 @@ protocol/          Типы и декодеры протокола Blizzard
 replay/            Высокоуровневый API реплея
 internal/formats/  Сгенерированный Kaitai Go-код
 cmd/hotsreplay/    CLI
-schemas.go         Встраивание YAML из репозитория схем
+internal/protocoldata/  Встроенные YAML-схемы из поставки Go-модуля
 ```
 
 ## Проверка

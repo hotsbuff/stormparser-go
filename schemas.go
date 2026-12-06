@@ -1,6 +1,6 @@
 package stormparser
 
-import "embed"
+import "github.com/hotsbuff/stormparser-go/internal/protocoldata"
 
-//go:embed schemas/protocol/builds/*.yaml
-var SchemaFiles embed.FS
+// SchemaFiles contains the embedded YAML protocol schemas under schemas/protocol/builds.
+var SchemaFiles = protocoldata.Files

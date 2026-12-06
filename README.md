@@ -4,7 +4,21 @@
 
 A Go library and CLI for reading `.StormReplay` files. The project parses the MPQ archive and Blizzard's internal binary protocols without being tied to a single game build.
 
-Format definitions live in a separate repository: [hotsbuff/stormprotocol](https://github.com/hotsbuff/stormprotocol). They are available under `schemas/` in this project and are used for code generation and YAML embedding.
+The `schemas/` submodule provides the source definitions from [hotsbuff/stormprotocol](https://github.com/hotsbuff/stormprotocol). The Go module ships a copy of the YAML schemas it embeds.
+
+## Installation
+
+Add the library to a Go project:
+
+```bash
+go get github.com/hotsbuff/stormparser-go@latest
+```
+
+Install the CLI:
+
+```bash
+go install github.com/hotsbuff/stormparser-go/cmd/hotsreplay@latest
+```
 
 ## Features
 
@@ -22,7 +36,7 @@ Format definitions live in a separate repository: [hotsbuff/stormprotocol](https
 
 HotS replay streams do not use protobuf: game events and messages use bit-packed encoding, while tracker events use versioned binary encoding.
 
-## Cloning
+## Cloning for development
 
 The schema repository is connected as a Git submodule. Clone the project with submodules:
 
@@ -41,9 +55,10 @@ To update `schemas/` to the latest commit from `stormprotocol`:
 
 ```bash
 git submodule update --remote schemas
+make sync-schemas
 ```
 
-After updating, commit the changed submodule reference in the main repository.
+Commit the updated submodule reference and embedded YAML files together.
 
 ## Requirements
 
@@ -52,7 +67,8 @@ Using the library and CLI requires the Go version specified in `go.mod`.
 Additional tools are needed only for regeneration:
 
 - [Kaitai Struct Compiler](https://kaitai.io/) to compile `.ksy` files into Go;
-- Python 3 to convert official `protocol<build>.py` files into YAML.
+- Python 3 to convert official `protocol<build>.py` files into YAML;
+- `rsync` to refresh the embedded YAML files.
 
 Python is not required at runtime.
 
@@ -171,7 +187,7 @@ protocol/          Blizzard protocol types and decoders
 replay/            High-level replay API
 internal/formats/  Generated Kaitai Go code
 cmd/hotsreplay/    CLI
-schemas.go         YAML embedding from the schema repository
+internal/protocoldata/  Embedded YAML schemas distributed with the Go module
 ```
 
 ## Verification
